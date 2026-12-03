@@ -115,24 +115,28 @@ const MyWork = () => {
               </div>
 
               {hasGallery && (
-                <div className="work_thumbnails" aria-label={`${work.w_name} screenshots`}>
-                  {work.w_gallery.map((imgSrc, imgIndex) => (
-                    <button
-                      key={imgIndex}
-                      type="button"
-                      className={`work_thumb_btn ${
-                        lightbox &&
-                        lightbox.projectIndex === index &&
-                        lightbox.imageIndex === imgIndex
-                          ? 'selected'
-                          : ''
-                      }`}
-                      onClick={(e) => handleThumbClick(e, index, imgIndex)}
-                      aria-label={`View ${work.w_name} image ${imgIndex + 1}`}
-                    >
-                      <img src={imgSrc} alt={`${work.w_name} preview ${imgIndex + 1}`} />
-                    </button>
-                  ))}
+                <div className="work_thumbnails_collapse">
+                  <div className="work_thumbnails_inner">
+                    <div className="work_thumbnails" aria-label={`${work.w_name} screenshots`}>
+                      {work.w_gallery.map((imgSrc, imgIndex) => (
+                        <button
+                          key={imgIndex}
+                          type="button"
+                          className={`work_thumb_btn ${
+                            lightbox &&
+                            lightbox.projectIndex === index &&
+                            lightbox.imageIndex === imgIndex
+                              ? 'selected'
+                              : ''
+                          }`}
+                          onClick={(e) => handleThumbClick(e, index, imgIndex)}
+                          aria-label={`View ${work.w_name} image ${imgIndex + 1}`}
+                        >
+                          <img src={imgSrc} alt={`${work.w_name} preview ${imgIndex + 1}`} decoding="async" />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               )}
 

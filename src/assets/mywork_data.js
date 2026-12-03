@@ -34,7 +34,7 @@ const mywork_data = [
         w_name:"Calora",
         w_img:project1_img,
         w_desc:"AI-Integrated Calorie Tracking App with hydration, weight, sleep tracking features",
-        demo_link:"",
+        demo_link:"https://expo.dev/accounts/vishnu242552/projects/calora/builds/e433fe84-2289-4673-abfb-228cd8f9623a",
         code_link:"",
         w_fit: "contain",
         w_gallery: caloraImages

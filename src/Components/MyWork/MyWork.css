@@ -88,7 +88,8 @@
         overflow: hidden;
         background: var(--card-bg);
         border: 1px solid var(--card-border);
-        transition: all 0.3s ease;
+        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.32s ease;
+        will-change: transform;
         display: flex;
         flex-direction: column;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
@@ -119,7 +120,8 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
-        transition: transform 0.3s ease;
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform;
         display: block;
     }
 
@@ -141,24 +143,38 @@
     }
 
     /* E-commerce style thumbnail strip under project image */
+    .work_thumbnails_collapse {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        pointer-events: none;
+        transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .work_item:hover .work_thumbnails_collapse,
+    .work_item.active .work_thumbnails_collapse {
+        grid-template-rows: 1fr;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .work_thumbnails_inner {
+        overflow: hidden;
+        min-height: 0;
+    }
+
     .work_thumbnails {
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
-        padding: 0 20px;
-        max-height: 0;
-        opacity: 0;
-        overflow: hidden;
-        pointer-events: none;
-        transition: max-height 0.3s ease, opacity 0.25s ease, padding 0.3s ease;
+        padding: 14px 20px 0 20px;
+        transform: translateY(-6px);
+        transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .work_item:hover .work_thumbnails,
     .work_item.active .work_thumbnails {
-        max-height: 240px;
-        opacity: 1;
-        padding: 14px 20px 0 20px;
-        pointer-events: auto;
+        transform: translateY(0);
     }
 
     .work_thumb_btn {
@@ -360,8 +376,7 @@
             padding: 15px;
         }
 
-        .work_item:hover .work_thumbnails,
-        .work_item.active .work_thumbnails {
+        .work_thumbnails {
             padding: 12px 15px 0 15px;
         }
 
@@ -399,8 +414,7 @@
             padding: 12px;
         }
 
-        .work_item:hover .work_thumbnails,
-        .work_item.active .work_thumbnails {
+        .work_thumbnails {
             padding: 12px 12px 0 12px;
         }
     }
