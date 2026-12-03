@@ -112,7 +112,7 @@ const Contact = () => {
                             </div>
                             <div className="info_content">
                                 <h3>Email</h3>
-                                <p>vishnujith601@gmail.com</p>
+                                <p>vishnujithnb.dev@gmail.com</p>
                             </div>
                         </div>
                         

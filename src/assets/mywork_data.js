@@ -2,6 +2,15 @@ import project1_img from '../assets/calora-home.png'
 import project2_img from '../assets/begreen.png'
 import project3_img from '../assets/pizza.png'
 
+const begreenModules = import.meta.glob('./begreen/*.{png,jpg,jpeg,webp,svg}', {
+    eager: true,
+    import: 'default',
+});
+
+const begreenImages = Object.keys(begreenModules)
+    .sort()
+    .map((key) => begreenModules[key]);
+
 const mywork_data = [
     {
         w_no:1,
@@ -18,7 +27,8 @@ const mywork_data = [
         w_img:project2_img,
         w_desc:"Live D2C E-commerce Platform for Microgreens Business",
         demo_link:"https://be-green-beta.vercel.app/",
-        code_link:""
+        code_link:"",
+        w_gallery: begreenImages
     },
      {
         w_no:3,

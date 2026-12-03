@@ -196,46 +196,6 @@ a {
     margin-top: 64px;
 }
 
-/* Work buttons */
-.work_buttons {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 24px;
-}
-
-.view_button {
-    padding: 8px 20px;
-    border-radius: 6px;
-    background: var(--primary-color);
-    color: white;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    font-weight: 500;
-    font-size: 14px;
-}
-
-.source_button {
-    padding: 8px 20px;
-    border-radius: 6px;
-    background: var(--accent-light);
-    color: var(--primary-color);
-    cursor: pointer;
-    transition: all 0.2s ease;
-    font-weight: 500;
-    font-size: 14px;
-}
-
-.view_button:hover {
-    background: var(--primary-dark);
-    transform: translateY(-1px);
-}
-
-.source_button:hover {
-    background: #e4defe;
-    transform: translateY(-1px);
-}
-
 @media (max-width: 992px) {
     .hero_container {
         flex-direction: column;
