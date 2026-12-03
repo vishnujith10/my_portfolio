@@ -155,7 +155,7 @@
 
     .work_item:hover .work_thumbnails,
     .work_item.active .work_thumbnails {
-        max-height: 140px;
+        max-height: 240px;
         opacity: 1;
         padding: 14px 20px 0 20px;
         pointer-events: auto;

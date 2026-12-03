@@ -2,14 +2,31 @@ import project1_img from '../assets/calora-home.png'
 import project2_img from '../assets/begreen.png'
 import project3_img from '../assets/pizza.png'
 
-const begreenModules = import.meta.glob('./begreen/*.{png,jpg,jpeg,webp,svg}', {
-    eager: true,
-    import: 'default',
-});
+const toSortedGallery = (modules) =>
+    Object.keys(modules)
+        .sort()
+        .map((key) => modules[key]);
 
-const begreenImages = Object.keys(begreenModules)
-    .sort()
-    .map((key) => begreenModules[key]);
+const caloraImages = toSortedGallery(
+    import.meta.glob('./calora/*.{png,jpg,jpeg,webp,svg}', {
+        eager: true,
+        import: 'default',
+    })
+);
+
+const begreenImages = toSortedGallery(
+    import.meta.glob('./begreen/*.{png,jpg,jpeg,webp,svg}', {
+        eager: true,
+        import: 'default',
+    })
+);
+
+const pizzaImages = toSortedGallery(
+    import.meta.glob('./pizza/*.{png,jpg,jpeg,webp,svg}', {
+        eager: true,
+        import: 'default',
+    })
+);
 
 const mywork_data = [
     {
@@ -19,7 +36,8 @@ const mywork_data = [
         w_desc:"AI-Integrated Calorie Tracking App with hydration, weight, sleep tracking features",
         demo_link:"",
         code_link:"",
-        w_fit: "contain"
+        w_fit: "contain",
+        w_gallery: caloraImages
     },
     {
         w_no:2,
@@ -36,7 +54,8 @@ const mywork_data = [
         w_img:project3_img,
         w_desc:"A simple pizza delivery website developed using  mernstack.",
         demo_link:"",
-        code_link:""
+        code_link:"",
+        w_gallery: pizzaImages
     },
 ]
 
